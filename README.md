@@ -148,6 +148,12 @@ Follow these rules for every song so the songbook stays consistent.
   singing key so the melody preferably stays within **B3–C5**; the hard limit is
   **A3–D5** — never go outside that range. (In ABC pitch notation, middle C is
   `C`; `B,` is B3, `c` is C5, `A,` is A3 and `d` is D5.)
+- **Range-check exception:** to explicitly disable the range check for one
+  song (for example to preserve a characteristic octave drop), add a comment
+  line to its frontmatter:
+  `# range-check: disabled — reason (range X–Y)`.
+  The validator skips the range check for that file and reports a warning with
+  the actual melody range instead.
 - Separate the verse from the chorus in the notation with a thick bar line:
   put `|]` (thin-thick) or `[|` (thick-thin) at the boundary. The samples use
   `|]` at the end of the verse, `|:` at the start of the chorus and `:|` at the
@@ -267,7 +273,8 @@ npm run validate -- data/lulajze-jezuniu.md
 
 It checks the filename, frontmatter and block parsing, ABC headers and single
 melody, chord symbols, thick verse/chorus bar line, balanced repeats, bar
-durations against the meter, vocal range (hard A3–D5, preferred B3–C5), lyric
+durations against the meter, vocal range (hard A3–D5, preferred B3–C5; can be
+explicitly disabled per song with a frontmatter comment), lyric
 token/melisma alignment under the staff (`w:` lines), first verse/chorus
 matching the full lyrics, no manual numbering/labels/headings, author credit
 fields (`lyrics_author`/`music_author` must contain actual names, not generic
