@@ -238,6 +238,20 @@ fails, then writes the output to `tmp/<filename>.epub` (currently
 and a separate entry in the EPUB navigation and NCX table of contents. The book
 also contains a title page and a table of contents.
 
+## Releasing
+
+Releases are built and published automatically by the `Release` GitHub Actions
+workflow (`.github/workflows/release.yml`). Pushing a tag starting with `v`
+runs validation, builds the EPUB and creates a GitHub Release with the EPUB
+attached as a downloadable asset:
+
+```sh
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The release notes are generated from the commits since the previous tag.
+
 ## Design decisions
 
 - **Notation stays vector and portable.** ABC is rendered with `abc2svg`, then
