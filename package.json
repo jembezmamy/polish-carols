@@ -5,7 +5,9 @@
   "type": "module",
   "description": "Generator for an EPUB songbook of Polish carols.",
   "scripts": {
-    "build": "node lib/build.mjs"
+    "build": "node lib/build.mjs",
+    "validate": "node tools/validate-songs.mjs",
+    "midi-melodies": "node tools/midi-melodies.mjs"
   },
   "dependencies": {
     "abc2svg": "^1.22.1",

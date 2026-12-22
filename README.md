@@ -11,10 +11,17 @@ data/                 source songs (one Markdown file per song)
 dist/                 generated EPUB files
 lib/
   build.mjs           build entry point (`npm run build`)
-  song.mjs            Markdown/frontmatter + ABC extraction
+  song.mjs            Markdown/frontmatter + ABC/sources extraction
   notation.mjs        ABC -> SVG via abc2svg, music glyphs -> vector paths
+  validate.mjs        song source validation (ABC, lyrics, range, source log)
+  midi.mjs            Standard MIDI File parser + melody candidate extraction
   epub.mjs            XHTML, OPF, nav, NCX and CSS generation
+tools/
+  validate-songs.mjs  CLI validation (`npm run validate`)
+  midi-melodies.mjs   CLI MIDI melody extractor (`npm run midi-melodies --`)
 songbook.json         book metadata (title, language, output filename, UUID)
+.opencode/skills/
+  add-carol/SKILL.md  agent workflow for researching and adding a new carol
 ```
 
 ## Requirements
@@ -32,7 +39,8 @@ npm install
 ## Song file format
 
 One song per Markdown file in `data/`. The file has YAML-style frontmatter,
-one `abc` code block, then the full lyrics:
+exactly one `abc` code block, an optional `sources` code block (required by the
+validator) with the research log, then the full lyrics:
 
 ````markdown
 ---
@@ -44,14 +52,37 @@ author: kolęda tradycyjna
 M:3/4
 L:1/8
 K:C
-"C"E2 ED E2 | "F"F2 F2 E2 | "G7"D2 D2 EF | "C"A2 G4 |
-w: Lu-laj-że Je-zu-*niu mo-ja pe-reł-ko *
-"C"E2 ED E2 | "F"F2 F2 E2 | "G7"D2 G3 F | "C"F2 E4 |]
-w: Lu-laj, u-lu-bio-ne me pie-ści-deł-ko *
-|: "C"G2 G2 cB | "F"A2 AG AG | "Dm"F2 F2 A2 | "C"A2 G4 |
-w: Lu-laj-że Je-zu-*niu lu-laj-że lu-laj * *
-"C"E2 ED E2 | "F"F2 F2 E2 | "G7"D2 G3 F | "C"F2 E4 :|
-w: A Ty Go, Ma-tu-lu, w pła-czu u-tu-laj.
+"C"E2 E2 E2 | "F"G2 F E F2 | "G7"D2 D3 F | "C"A2 G4 |]
+w: Lu-laj-że Je-zu-*niu mo-ja pe-reł-ko
+"C"E2 E2 E2 | "F"G2 F E F2 | "G7"D2 G3 F | "C"F2 E4 |]
+w: Lu-laj, u-lu-bio-*ne me pie-ści-deł-ko
+|: "C"G2 G2 c B | "F"A2 A3 G | "Dm"F2 F2 A2 | "C"A2 G4 |
+w: Lu-laj-że * Je-zu-niu lu-laj-że lu-laj
+"C"E2 E2 E2 | "F"G2 F E F2 | "G7"D2 G3 F | "C"F2 E4 :|
+w: A Ty Go, Ma-tu-*lu, wpła-czu u-tu-laj.
+```
+
+```sources
+# Research log: sources, dates, discrepancies and melody selection.
+- type: lyrics
+  title: Wikiźródła — Pastorałki i kolędy: Lulajże Jezuniu
+  url: https://pl.wikisource.org/wiki/Pastora%C5%82ki_i_kol%C4%99dy/Lulaj%C5%BCe_Jezuniu
+  accessed: 2026-12-22
+  note: Public-domain 1843 text; older wording.
+- type: lyrics
+  title: Biblioteka Polskiej Piosenki — Lulajże Jezuniu (tekst)
+  url: https://bibliotekapiosenki.pl/utwory/Lulajze_Jezuniu_(koleda)/tekst
+  accessed: 2026-12-22
+  note: Modern 9-verse version chosen.
+- type: author
+  title: Wikipedia (pl) — Lulajże, Jezuniu
+  url: https://pl.wikipedia.org/wiki/Lulaj%C5%BCe,_Jezuniu
+  accessed: 2026-12-22
+- type: melody
+  title: Wikimedia Commons — Lulajże, Jezuniu (1843) sheet-music scan
+  url: https://commons.wikimedia.org/wiki/File:Lulaj%C5%BCe,_Jezuniu_(1843).jpg
+  accessed: 2026-12-22
+  note: Public-domain 1843 melody; transposed to C major.
 ```
 
 Lulajże, Jezuniu, moja perełko,
@@ -78,6 +109,23 @@ Follow these rules for every song so the songbook stays consistent.
   otherwise give the author/composer name.
 - Do not repeat title or author inside the ABC block.
 
+### Source log (`sources` block)
+
+- Keep research provenance in exactly one `sources` fenced block in the same
+  song Markdown file. It is stripped before EPUB generation and never appears
+  in the book or in the rendered lyrics.
+- Each source entry starts with `- type: ...`; additional fields use indented
+  `key: value` lines. Blank lines and lines starting with `#` are ignored.
+- Required fields for every entry: `type`, `title`, `url`, `accessed`
+  (`YYYY-MM-DD`). Optional `note` records discrepancies, chosen wording, or
+  melody selection rationale.
+- Allowed `type` values: `lyrics`, `author`, `melody`, `midi`, `reference`.
+- The validator requires at least 3 entries with 3 unique URLs, at least one
+  lyrics/author/reference source, and at least one melody/midi source. Listing
+  more independent sources (including all checked lyrics pages) is encouraged.
+- Record the chosen version and any source differences in entry `note` fields
+  so the research log stays with the song and can be reviewed in one file.
+
 ### ABC notation block
 
 - Put exactly one `abc` fenced block in the file.
@@ -90,6 +138,10 @@ Follow these rules for every song so the songbook stays consistent.
 - Write guitar chords as standard ABC chord symbols before the note where the
   chord changes: `"C"`, `"Am"`, `"G7"`, `"Dm"`, etc. Use common, guitar-friendly
   chords and keep the chord rhythm simple and singable.
+- **Vocal range:** keep the melody easy to sing. Transpose to a comfortable
+  singing key so the melody preferably stays within **B3–C5**; the hard limit is
+  **A3–D5** — never go outside that range. (In ABC pitch notation, middle C is
+  `C`; `B,` is B3, `c` is C5, `A,` is A3 and `d` is D5.)
 - Separate the verse from the chorus in the notation with a thick bar line:
   put `|]` (thin-thick) or `[|` (thick-thin) at the boundary. The samples use
   `|]` at the end of the verse, `|:` at the start of the chorus and `:|` at the
@@ -137,13 +189,35 @@ Follow these rules for every song so the songbook stays consistent.
   (e.g. `*emphasis*`) is allowed, but avoid raw HTML and headings inside the
   lyrics.
 
+### MIDI melody extraction
+
+When a public-domain MIDI file is available, extract every candidate melody
+programmatically instead of relying on visual inspection:
+
+```sh
+npm run midi-melodies -- path/to/song.mid
+npm run midi-melodies -- path/to/song.mid --candidate c5
+npm run midi-melodies -- path/to/song.mid --json > candidates.json
+```
+
+The tool parses Standard MIDI Files without external dependencies and lists
+all pitched track/channel streams as candidates: monophonic streams as `line`,
+polyphonic streams as `top` (melody) and `bottom` (bass) roles. Each candidate
+reports its track/channel, track and instrument names, note count, range,
+duration, stepwise ratio, overlap and a heuristic score. **The heuristics are
+only hints — the agent must inspect the candidates and decide which one is the
+main melody**, cross-checking it against the verified lyrics, meter and
+phrase structure. Record the chosen MIDI source/candidate and rationale in the
+song's `sources` block, then transcribe it to ABC with chords.
+
 ## Build
 
 ```sh
 npm run build
 ```
 
-The output is written to `dist/<filename>.epub` (currently
+The build validates every `data/*.md` song first and aborts if any validation
+fails, then writes the output to `dist/<filename>.epub` (currently
 `dist/koledy-i-pastoralki.epub`). Each song becomes a separate chapter/spine item
 and a separate entry in the EPUB navigation and NCX table of contents. The book
 also contains a title page and a table of contents.
@@ -167,8 +241,27 @@ also contains a title page and a table of contents.
 - **EPUB 3 with EPUB 2 fallback.** The package includes an EPUB 3 `nav.xhtml`
   and a `toc.ncx` for older readers. Inline SVG chapters are declared with
   `properties="svg"` in the OPF manifest.
+- **Source log stays with the source.** The `sources` block is parsed and
+  removed before chapter generation, so URLs, access dates and research notes
+  remain reviewable in `data/<slug>.md` without leaking into the EPUB.
 
 ## Validation
 
-The generated sample has been checked with `xmllint` (well-formed XHTML/XML) and
-EPUBCheck 5.3.0: **0 errors, 0 warnings**.
+Run the automated song validation at any time (the build runs it too):
+
+```sh
+npm run validate
+# or validate specific files
+npm run validate -- data/lulajze-jezuniu.md
+```
+
+It checks the filename, frontmatter and block parsing, ABC headers and single
+melody, chord symbols, thick verse/chorus bar line, balanced repeats, bar
+durations against the meter, vocal range (hard A3–D5, preferred B3–C5), lyric
+token/melisma alignment under the staff (`w:` lines), first verse/chorus
+matching the full lyrics, no manual numbering/labels/headings, and the source
+log (required fields, dates, URLs, source counts and types). It exits non-zero
+on errors and prints warnings separately.
+
+The generated EPUB should also be checked with `xmllint` (well-formed
+XHTML/XML) and EPUBCheck 5.3.0 when available.
