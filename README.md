@@ -252,6 +252,18 @@ git push origin v1.0.0
 
 The release notes are generated from the commits since the previous tag.
 
+### Versioning
+
+Releases follow `MAJOR.MINOR.PATCH` (tags prefixed with `v`):
+
+- **MAJOR** — carols are added or removed.
+- **MINOR** — content of existing carols is updated (sheet music or lyrics).
+- **PATCH** — only stylistic updates.
+
+For example, adding a new carol bumps the major version, changing a melody or
+lyrics bumps the minor version, and layout or typography tweaks bump the patch
+version.
+
 ## Design decisions
 
 - **Notation stays vector and portable.** ABC is rendered with `abc2svg`, then
