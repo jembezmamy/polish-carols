@@ -8,7 +8,7 @@ lyrics.
 
 ```
 data/                 source songs (one Markdown file per song)
-dist/                 generated EPUB files
+tmp/                  generated EPUB files (gitignored)
 lib/
   build.mjs           build entry point (`npm run build`)
   song.mjs            Markdown/frontmatter + ABC/sources extraction
@@ -217,8 +217,8 @@ npm run build
 ```
 
 The build validates every `data/*.md` song first and aborts if any validation
-fails, then writes the output to `dist/<filename>.epub` (currently
-`dist/koledy-i-pastoralki.epub`). Each song becomes a separate chapter/spine item
+fails, then writes the output to `tmp/<filename>.epub` (currently
+`tmp/koledy-i-pastoralki.epub`, created automatically and gitignored). Each song becomes a separate chapter/spine item
 and a separate entry in the EPUB navigation and NCX table of contents. The book
 also contains a title page and a table of contents.
 

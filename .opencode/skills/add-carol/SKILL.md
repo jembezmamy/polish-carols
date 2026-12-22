@@ -105,7 +105,7 @@ npm run build
 ```
 
 Confirm validation passes without errors and the new song builds cleanly and
-appears in `dist/koledy-i-pastoralki.epub`. If an EPUB checker is available,
+appears in `tmp/koledy-i-pastoralki.epub`. If an EPUB checker is available,
 validate the generated EPUB as well.
 
 ## 3. Ask the user for review
@@ -127,7 +127,8 @@ apply them, rebuild, and ask for review again.
 
 ## 4. Commit once approved
 
-- Check `git status` and stage only the relevant files (the new song Markdown
-  and the rebuilt EPUB, plus any files explicitly requested).
+- Check `git status` and stage only the relevant files (the new song Markdown,
+  plus any files explicitly requested). The generated EPUB lives in `tmp/` and
+  is gitignored, so do not stage it.
 - Commit with a clear message, e.g. `Add <Title> carol`.
 - Do not push unless the user asks.
