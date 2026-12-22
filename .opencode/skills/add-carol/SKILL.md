@@ -130,5 +130,5 @@ apply them, rebuild, and ask for review again.
 - Check `git status` and stage only the relevant files (the new song Markdown,
   plus any files explicitly requested). The generated EPUB lives in `tmp/` and
   is gitignored, so do not stage it.
-- Commit with a clear message, e.g. `Add <Title> carol`.
+- Commit with a conventional commit message, e.g. `feat: add <Title> carol`.
 - Do not push unless the user asks.
