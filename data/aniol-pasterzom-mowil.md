@@ -1,6 +1,5 @@
 ---
 title: Anioł pasterzom mówił
-author: kolęda tradycyjna
 ---
 
 ```abc

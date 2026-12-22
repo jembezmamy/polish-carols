@@ -1,6 +1,5 @@
 ---
 title: Przybieżeli do Betlejem
-author: kolęda tradycyjna
 ---
 
 ```abc

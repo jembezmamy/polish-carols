@@ -25,9 +25,10 @@ file.
      archive sources.
    - Compare the sources: check all verses are present, note wording or verse
      count differences, and verify Polish diacritics and punctuation.
-   - Determine author/composer/translator information. For anonymous
-     traditional carols use `author: kolęda tradycyjna` (or `pastorałka
-     tradycyjna` if appropriate).
+   - Determine lyrics and music authors separately. Use `lyrics_author` and
+     `music_author` with actual personal names only; omit a field when that
+     author is traditional, anonymous or unknown (never write entries such as
+     `kolęda tradycyjna` or `melodia tradycyjna`).
    - Respect copyright: use traditional/public-domain texts; do not copy
      modern translations or copyrighted arrangements.
    - Record every checked source (not just the chosen one) in the song file's
@@ -67,8 +68,9 @@ Create `data/<slug>.md` where `<slug>` is lowercase kebab-case ASCII (for
 example `bog-sie-rodzi.md`). Follow every rule in the **Authoring standards**
 section of `README.md`, in particular:
 
-- Frontmatter: `title` with correct Polish spelling/diacritics, optional
-  `author`.
+- Frontmatter: `title` with correct Polish spelling/diacritics, plus optional
+  `lyrics_author` and `music_author` (actual names only; omit if traditional,
+  anonymous or unknown).
 - Follow the README authoring guidelines throughout; check the vocal range
   (prefer B3–C5, hard limit A3–D5) and transpose the melody if necessary.
 - Exactly one `abc` block:
@@ -116,7 +118,8 @@ validate the generated EPUB as well.
 Before committing, present a concise review package to the user:
 
 - the created/updated file path;
-- song title and author, with the sources (URLs) used for lyrics and author;
+- song title, lyrics/music authors (if known), with the sources (URLs) used for
+  lyrics and author information;
 - summary of the `sources` block (URLs, access dates, discrepancies between
   sources, and which version was chosen);
 - source/confidence for the music notation, MIDI candidate selected and why,

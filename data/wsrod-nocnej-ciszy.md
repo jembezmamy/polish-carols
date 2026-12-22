@@ -1,6 +1,5 @@
 ---
 title: Wśród nocnej ciszy
-author: kolęda tradycyjna
 ---
 
 ```abc

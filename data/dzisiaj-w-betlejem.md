@@ -1,6 +1,5 @@
 ---
 title: Dzisiaj w Betlejem
-author: kolęda tradycyjna
 ---
 
 ```abc

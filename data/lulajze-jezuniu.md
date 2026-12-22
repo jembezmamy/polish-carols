@@ -1,6 +1,5 @@
 ---
 title: Lulajże, Jezuniu
-author: kolęda tradycyjna
 ---
 
 ```abc

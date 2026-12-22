@@ -1,6 +1,6 @@
 ---
 title: Bóg się rodzi
-author: Franciszek Karpiński
+lyrics_author: Franciszek Karpiński
 ---
 
 ```abc
