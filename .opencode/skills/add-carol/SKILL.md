@@ -12,7 +12,7 @@ description: >-
 # Add a new carol
 
 Follow this workflow whenever adding a song to the songbook. **Follow the
-authoring guidelines in `README.md`** (the Authoring standards section) and use
+authoring guidelines in `AGENTS.md`** (the Authoring standards section) and use
 `data/lulajze-jezuniu.md` as the reference example before writing a new song
 file.
 
@@ -56,7 +56,7 @@ file.
      in the `sources` block.
    - Transpose to a practical, guitar-friendly singing key. Keep the melody
      preferably within **B3–C5** (hard limit **A3–D5**) as recommended in
-     `README.md`.
+     `AGENTS.md`.
    - Prepare a single-melody ABC block with guitar chord symbols.
    - **Stop condition:** if no reliable public-domain MIDI or notation source
      can be found and verified, do not invent a melody. Stop and ask the user
@@ -66,12 +66,12 @@ file.
 
 Create `data/<slug>.md` where `<slug>` is lowercase kebab-case ASCII (for
 example `bog-sie-rodzi.md`). Follow every rule in the **Authoring standards**
-section of `README.md`, in particular:
+section of `AGENTS.md`, in particular:
 
 - Frontmatter: `title` with correct Polish spelling/diacritics, plus optional
   `lyrics_author` and `music_author` (actual names only; omit if traditional,
   anonymous or unknown).
-- Follow the README authoring guidelines throughout; check the vocal range
+- Follow the AGENTS.md authoring guidelines throughout; check the vocal range
   (prefer B3–C5, hard limit A3–D5) and transpose the melody if necessary.
 - Exactly one `abc` block:
   - start with `M:`, `L:`, `K:`;
