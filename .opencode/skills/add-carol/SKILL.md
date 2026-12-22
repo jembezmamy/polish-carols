@@ -82,6 +82,9 @@ section of `README.md`, in particular:
   - Polish melisma convention: `Je-zu-*niu` / `Je-zu-**niu` for skipped notes
     after a hyphen, trailing `*` for phrase-final held notes; never use `_` or
     `--`.
+  - Never glue two words together in `w:` lyrics; if the space must stay attached
+    to the next word, use a non-breaking space (`U+00A0`), e.g.
+    `w Bet-le-jem`, not `wBet-le-jem`.
 - Exactly one `sources` block in the same Markdown file, after the ABC block
   (before the full lyrics). It records the research log and is excluded from
   the EPUB. Each entry uses `type` (`lyrics`, `author`, `melody`, `midi`, or

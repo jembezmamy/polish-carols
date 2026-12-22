@@ -14,7 +14,7 @@ w: Lu-laj, u-lu-bio-*ne me pie-ści-deł-ko
 |: "C"G2 G2 c B | "F"A2 A3 G | "Dm"F2 F2 A2 | "C"A2 G4 |
 w: Lu-laj-że * Je-zu-niu lu-laj-że lu-laj
 "C"E2 E2 E2 | "F"G2 F E F2 | "G7"D2 G3 F | "C"F2 E4 :|
-w: A Ty Go, Ma-tu-*lu, wpła-czu u-tu-laj.
+w: A Ty Go, Ma-tu-*lu, w pła-czu u-tu-laj.
 ```
 
 ```sources
