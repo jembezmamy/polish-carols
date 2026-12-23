@@ -160,7 +160,9 @@ Follow these rules for every song so the songbook stays consistent.
   chords and keep the chord rhythm simple and singable.
 - **Vocal range:** keep the melody easy to sing. Transpose to a comfortable
   singing key so the melody preferably stays within **B3–C5**; the hard limit is
-  **A3–D5** — never go outside that range. (In ABC pitch notation, middle C is
+  **A3–D5** — never go outside that range. When transposing, prefer to keep the
+  melody towards the higher end of the range rather than the lowest notes that
+  still fit. (In ABC pitch notation, middle C is
   `C`; `B,` is B3, `c` is C5, `A,` is A3 and `d` is D5.)
 - **Range-check exception:** to explicitly disable the range check for one
   song (for example to preserve a characteristic octave drop), add a comment

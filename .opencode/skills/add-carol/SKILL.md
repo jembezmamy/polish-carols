@@ -57,7 +57,8 @@ file.
      in the `sources` block.
    - Transpose to a practical, guitar-friendly singing key. Keep the melody
      preferably within **B3–C5** (hard limit **A3–D5**) as recommended in
-     `AGENTS.md`.
+     `AGENTS.md`, and when transposing prefer to keep the melody towards the
+     higher end of the range.
    - Prepare a single-melody ABC block with guitar chord symbols.
    - **Stop condition:** if no reliable public-domain MIDI or notation source
      can be found and verified, do not invent a melody. Stop and ask the user
@@ -73,7 +74,8 @@ section of `AGENTS.md`, in particular:
   `lyrics_author`, `lyrics_translator` and `music_author` (actual names only;
   omit if traditional, anonymous or unknown).
 - Follow the AGENTS.md authoring guidelines throughout; check the vocal range
-  (prefer B3–C5, hard limit A3–D5) and transpose the melody if necessary.
+  (prefer B3–C5, hard limit A3–D5, keeping the melody towards the higher end of
+  the range when transposing) and transpose the melody if necessary.
 - Exactly one `abc` block:
   - start with `M:`, `L:`, `K:`;
   - no `X:`, `T:`, `C:`, `O:`, `Q:` or layout directives;
