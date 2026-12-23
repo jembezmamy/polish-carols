@@ -215,6 +215,12 @@ Follow these rules for every song so the songbook stays consistent.
 - If the refrain/chorus wording changes between verses or is not repeated
   verbatim, do not mark it as a blockquote (and do not add a `Ref.` label);
   keep those lines as plain text in each stanza's own paragraph block.
+- When the last two lines of **every** stanza are sung twice, print that couplet
+  once in the full lyrics and append `*×2*` to its last line (e.g.
+  `że wedle mej budy słońce świeciło. *×2*`). Still write the repeated couplet
+  out under the notation (`w:` lines), matching the melody's varied repeat;
+  the validator expands the `×2` marker when comparing the full lyrics with the
+  notation.
 - Include every verse of the song in performance order; the words must match the
   version under the notation.
 - Write each lyric line as one source line and let the e-reader wrap it — do not
