@@ -115,15 +115,18 @@ Follow these rules for every song so the songbook stays consistent.
   `lulajze-jezuniu.md` (use kebab-case, no spaces or Polish characters).
 - Frontmatter must contain `title`; use the full Polish title with correct
   diacritics and capitalization (e.g. `Lulajże, Jezuniu`).
-- `lyrics_author` and `music_author` are optional and kept separately. Use only
-  actual personal names (lyrics author and music/composer author respectively).
+- `lyrics_author`, `lyrics_translator` and `music_author` are optional and kept
+  separately. Use only actual personal names (lyrics author, lyrics translator
+  and music/composer author respectively). Keep translator credits out of
+  `lyrics_author`; put them in `lyrics_translator`.
 - Do not record generic descriptions such as `kolęda tradycyjna`,
   `melodia tradycyjna`, `pastorałka ludowa`, `autor nieznany`, `anonim`, etc.
   If the lyrics or music author is traditional/anonymous/unknown, omit that
   field. The validator rejects such generic credits.
 - In the EPUB chapter header they are rendered as
-  `sł. <lyrics_author>, muz. <music_author>`; parts with missing data are
-  omitted (and no credit line is printed if both are absent).
+  `sł. <lyrics_author>, tłum. <lyrics_translator>, muz. <music_author>`; parts
+  with missing data are omitted (and no credit line is printed if all are
+  absent).
 - Do not repeat title or author credits inside the ABC block.
 
 ### Source log (`sources` block)
@@ -314,8 +317,8 @@ durations against the meter, vocal range (hard A3–D5, preferred B3–C5; can b
 explicitly disabled per song with a frontmatter comment), lyric
 token/melisma alignment under the staff (`w:` lines), first verse/chorus
 matching the full lyrics, no manual numbering/labels/headings, author credit
-fields (`lyrics_author`/`music_author` must contain actual names, not generic
-credits), and the source log (required fields, dates, URLs, source counts and
+fields (`lyrics_author`/`lyrics_translator`/`music_author` must contain actual
+names, not generic credits), and the source log (required fields, dates, URLs, source counts and
 types). It exits non-zero on errors and prints warnings separately.
 
 The generated EPUB should also be checked with `xmllint` (well-formed

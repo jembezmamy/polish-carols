@@ -1,6 +1,7 @@
 ---
 title: Cicha noc
-lyrics_author: Joseph Mohr, tłum. Piotr Maszyński
+lyrics_author: Joseph Mohr
+lyrics_translator: Piotr Maszyński
 music_author: Franz Xaver Gruber
 ---
 
