@@ -16,7 +16,7 @@ w: Znać, że coś dziw-ne-go w Bet-le-jem się dzie-je.
 w: Rzuć-my-*bu-dy, wa-rty-*sta-da; nie-chaj-*ni-mi Pan Bóg-*wła-da,
 "G"D3 E "D"D C | "G"D3 E "D"D C |
 w: a-*my-*do Bet-le-jem,
-"G"G3 B A "D"G | "G"d6 | "Am"B4 z2 | "D7"B4 A3/2 B/2 | "G"G4 z2 |]
+"G"G3 B A "D"G | "G"d6 | "Em"B4 z2 | "D7"B4 A3/2 B/2 | "G"G4 z2 |]
 w: a my do Bet-le-jem, do Bet-le-jem.
 ```
 
@@ -27,7 +27,7 @@ w: a my do Bet-le-jem, do Bet-le-jem.
   title: Śpiewnik Kolęd — Bracia, patrzcie jeno
   url: https://www.spiewnik-koled.pl/koledy/bracia-patrzcie-jeno
   accessed: 2026-12-22
-  note: Modern 6-verse text chosen here (v1–v6), with contemporary spelling and punctuation; the page's verse 4 has a stray opening quote that was not carried over. Confirms expanded final phrase and the chord vocabulary G/D/A/D7/Em/Am.
+  note: Modern 6-verse text chosen here (v1–v6), with contemporary spelling and punctuation; the page's verse 4 has a stray opening quote that was not carried over. Confirms the expanded final phrase; its chord chart and SVG score use G/D/A/D7/Em and place Em (`e`) over the final held B before D–G, with no Am.
 - type: lyrics
   title: Wikiźródła — Bracia, patrzcie jeno (Kantyczki, Cebulski 1943)
   url: https://pl.wikisource.org/wiki/Bracia,_patrzcie_jeno_(1943)
@@ -47,7 +47,7 @@ w: a my do Bet-le-jem, do Bet-le-jem.
   title: NutyOddarka — Bracia, patrzcie jeno: tekst i akordy
   url: https://nutyoddarka.pl/za-darmo/akordy/koledy/bracia-patrzcie-jeno-tekst-i-akordy
   accessed: 2026-12-22
-  note: Gives 4 verses with verse-specific refrain endings and expanded final phrase; variant "biedne" (chosen modern text has "biednie"). Chord charts in B-flat major.
+  note: Gives 4 verses with verse-specific refrain endings and expanded final phrase; variant "biedne" (chosen modern text has "biednie"). Chord charts in B-flat major use Gm/B♭-family harmony in the final phrase (corresponding to Em/Bm in G), not Am.
 - type: author
   title: Wikipedia (pl) — Bracia, patrzcie jeno
   url: https://pl.wikipedia.org/wiki/Bracia,_patrzcie_jeno
@@ -62,17 +62,22 @@ w: a my do Bet-le-jem, do Bet-le-jem.
   title: Wiara.pl — Bracia, patrzcie jeno (PDF melody score)
   url: https://liturgia.wiara.pl/files/old/liturgia.wiara.pl/elementy/spiewnik_koledy/bracia_patrzcie_jeno.pdf
   accessed: 2026-12-22
-  note: Primary melody source: single melody in G major, 3/4, with guitar chord symbols G/D/A/D7/Am. Gives the expanded final phrase and six verses. The low G3 octave drop in the verse (on "jeno" / "dziwnego") is retained as the characteristic effect; melody range is G3–D5. Key G major and chords G, D, A, D7, Am retained.
+  note: Primary melody source: single melody in G major, 3/4, with guitar chord symbols G/D/A/D7/Am. Gives the expanded final phrase and six verses. The low G3 octave drop in the verse (on "jeno" / "dziwnego") is retained as the characteristic effect; melody range is G3–D5. The PDF prints lowercase `a` (Am) over the final held B before D7–G; other chord sources give Em/Bm there, and Em is used in the ABC because B is a chord tone of Em and it is the majority reading.
 - type: melody
   title: Śpiewnik Kolęd — Bracia, patrzcie jeno (SVG score)
   url: https://www.spiewnik-koled.pl/nuty/bracia-patrzcie-jeno.svg
   accessed: 2026-12-22
-  note: MuseScore 4.1.1 three-voice arrangement in G major, 3/4; used to verify pitches, dotted rhythms, melismas, the 4-bar repeated verse phrase and the 11-bar refrain. Its arrangement gives the verse melody in the lower staff for the first half, confirming the same pitch outline.
+  note: MuseScore 4.1.1 three-voice arrangement in G major, 3/4; used to verify pitches, dotted rhythms, melismas, the 4-bar repeated verse phrase and the 11-bar refrain. Its arrangement gives the verse melody in the lower staff for the first half, confirming the same pitch outline. Its chord symbols include Gsus4/D7 colors and put Em (`e`) over the final held B before D–G; used as the basis for choosing Em in the final phrase.
 - type: melody
   title: Sylwek Szweda — Bracia, patrzcie jeno (słowa i akordy)
   url: https://sylwekszweda.pl/www/php/showsong.php?id=525
   accessed: 2026-12-22
   note: Credits "słowa: Franciszek Karpiński", "muzyka: Teofil Klonowski"; supplies C-major chords and the expanded final phrase. Also cites Mioduszewski (1838) and Chelmno collections for the melody's earlier circulation; supports the popular attribution of the modern melody.
+- type: reference
+  title: Giszowiec.org — Bracia, patrzcie jeno (akordy i nuty)
+  url: https://www.giszowiec.org/spiewnik/koledy/824-bracia-patrzcie-jeno
+  accessed: 2026-12-23
+  note: Independent G-major chord chart and melody PDF (Kuria Biskupia w Lublinie 1982); its final phrase uses Bm (`h`) and G/D with no Am, supporting the Em/Bm reading over the final held B instead of Wiara.pl's `a`.
 - type: reference
   title: ProsteNuty — Bracia, patrzcie jeno nuty literowe
   url: https://prostenuty.pl/bracia-patrzcie-jeno-nuty-literowe
