@@ -202,14 +202,19 @@ Follow these rules for every song so the songbook stays consistent.
 
 - Write the full lyrics immediately after the ABC fenced block.
 - Each verse is one Markdown paragraph block: lines of the stanza are separated
-  by single newlines, and stanzas are separated by one blank line.
+  by single newlines, and stanzas are separated by one blank line. A
+  non-repeating refrain/chorus belongs in the same block as its stanza.
 - Do not number verses manually (no `1.`, `2.`, ...) — numbering is applied as an
   ordered list.
 - Do not add `Tekst`, `Refren`, `Ref.` or other headings/labels in the source.
-- Mark the chorus with a Markdown blockquote: every chorus line starts with
-  `> ` (greater-than and a space). Place the chorus block right after the verse
-  where it first appears (normally verse 1).
-- Write the chorus only once; do not repeat it after later verses.
+- Mark the chorus with a Markdown blockquote **only when the chorus is exactly
+  the same for every verse** (a true repeated refrain): every chorus line
+  starts with `> ` (greater-than and a space), placed once right after the
+  verse where it first appears (normally verse 1), and not repeated after later
+  verses.
+- If the refrain/chorus wording changes between verses or is not repeated
+  verbatim, do not mark it as a blockquote (and do not add a `Ref.` label);
+  keep those lines as plain text in each stanza's own paragraph block.
 - Include every verse of the song in performance order; the words must match the
   version under the notation.
 - Write each lyric line as one source line and let the e-reader wrap it — do not

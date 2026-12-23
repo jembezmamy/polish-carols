@@ -98,9 +98,13 @@ section of `AGENTS.md`, in particular:
 - Full lyrics below the ABC block:
   - one normal Markdown block per verse, blank line between verses;
   - no manual verse numbers, no `Tekst`/`Refren` headings, no `Ref.` labels;
-  - chorus marked with a Markdown blockquote (`> ` on every line), placed once
-    after the verse where it first appears (normally verse 1);
-  - do not repeat the chorus after later verses;
+  - mark the chorus with a Markdown blockquote (`> ` on every line) only when
+    the chorus text is exactly the same for every verse; place it once after the
+    verse where it first appears (normally verse 1) and do not repeat it after
+    later verses;
+  - if the chorus/refrain wording differs between stanzas (not a repeated
+    chorus), do not use a blockquote; keep those lines as plain text in each
+    stanza's own paragraph block;
   - all verses included in performance order, matching the verified sources.
 
 Then run automated validation and build:
